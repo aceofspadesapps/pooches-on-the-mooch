@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="New Client Registration Form for Pooches on the Mooch - Dog Walking & Pet Care.">
+    <title>New Client Registration - Pooches on the Mooch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <style>
+        .reg-banner {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--accent);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow);
+        }
+        .reg-banner p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            margin: 0;
+        }
+        .reg-section-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--bg-light);
+            padding-bottom: 8px;
+            margin: 28px 0 16px;
+        }
+        .reg-section-title:first-of-type {
+            margin-top: 0;
+        }
+        .reg-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--bg-warm);
+            color: var(--text-dark);
+            min-height: 82px;
+            resize: vertical;
+        }
+        .form-group textarea:focus {
+            outline: 2px solid var(--accent);
+            border-color: var(--accent);
+            background: var(--white);
+        }
+        .radio-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 6px;
+        }
+        .radio-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--bg-warm);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+        }
+        .radio-option input {
+            margin-top: 3px;
+            width: auto !important;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+        .security-note {
+            background: rgba(204, 213, 174, 0.28);
+            border-left: 4px solid var(--primary);
+            border-radius: 0 10px 10px 0;
+            padding: 14px 16px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin: 22px 0;
+        }
+        .copy-fallback {
+            display: none;
+            margin-top: 22px;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+        }
+        .copy-fallback.show {
+            display: block;
+        }
+        .copy-fallback pre {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 12px 0;
+            max-height: 260px;
+            overflow-y: auto;
+            color: var(--text-dark);
+        }
+        @media (max-width: 768px) {
+            .reg-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>Local Pet Care:</span> Oakworth • Haworth • Cullingworth • Long Lee • Oxenhope • Stanbury • Oldfield
+    </div>
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="logo.png" alt="Pooches on the Mooch">
+            <span class="logo-text">Pooches on the Mooch</span>
+        </a>
+        <button class="menu-toggle" aria-label="Toggle Navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="about.html">About</a>
+            <a href="gang.html">The Gang</a>
+            <a href="contact.html" class="nav-cta">Book a Walk</a>
+        </nav>
+    </header>
+
+    <main class="section">
+        <div class="container-narrow">
+            <div class="section-header">
+                <h2 class="section-title">New Client Registration Form</h2>
+                <p class="section-subtitle">Fill this in on your phone and tap submit — it will open a pre-filled email ready to send straight to us!</p>
+            </div>
+
+            <div class="reg-banner">
+                <div>
+                    <strong style="color: var(--primary); display: block; margin-bottom: 3px;">Prefer a paper copy?</strong>
+                    <p>Download the printable 2-page PDF to print and sign by hand at your Meet &amp; Greet.</p>
+                </div>
+                <a href="Pooches-Client-Registration-Form.pdf" download class="btn btn-secondary">📄 Download Printable PDF</a>
+            </div>
+
+            <div class="story-card">
+                <form id="registration-form">
+                    <h3 class="reg-section-title">1. Owner &amp; Emergency Contact</h3>
+                    <div class="reg-grid-2">
+                        <div class="form-group">
+                            <label for="owner-name">Your Full Name *</label>
+                            <input type="text" id="owner-name" required placeholder="e.g. Sarah Smith">
+                        </div>
+                        <div class="form-group">
+                            <label for="owner-phone">Phone Number *</label>
+                            <input type="tel" id="owner-phone" required placeholder="e.g. 07123 456789">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="owner-address">Home Address &amp; Postcode *</label>
+                        <input type="text" id="owner-address" required placeholder="House number, street, village, postcode">
+                    </div>
+                    <div class="reg-grid-2">
+                        <div class="form-group">
+                            <label for="emerg-name">Emergency Contact Name *</label>
+                            <input type="text" id="emerg-name" required placeholder="Someone else we can call">
+                        </div>
+                        <div class="form-group">
+                            <label for="emerg-phone">Emergency Contact Phone *</label>
+                            <input type="tel" id="emerg-phone" required placeholder="Phone number">
+                        </div>
+                    </div>
+
+                    <h3 class="reg-section-title">2. Pet Details</h3>
+                    <div class="reg-grid-2">
+                        <div class="form-group">
+                            <label for="pet-name">Pet Name(s) *</label>
+                            <input type="text" id="pet-name" required placeholder="e.g. Buster">
+                        </div>
+                        <div class="form-group">
+                            <label for="pet-breed">Species / Breed *</label>
+                            <input type="text" id="pet-breed" required placeholder="e.g. Golden Retriever">
+                        </div>
+                    </div>
+                    <div class="reg-grid-2">
+                        <div class="form-group">
+                            <label for="pet-age">Age, Sex &amp; Neutered/Spayed *</label>
+                            <input type="text" id="pet-age" required placeholder="e.g. 3 yrs, Male, Neutered">
+                        </div>
+                        <div class="form-group">
+                            <label for="pet-chip">Microchip Number (if known)</label>
+                            <input type="text" id="pet-chip" placeholder="UK legal requirement for dogs">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="service-type">Service Needed *</label>
+                        <select id="service-type" required>
+                            <option value="Group Walk (60 Min - £15)">Group Walk (60 Min - £15)</option>
+                            <option value="Solo Walk (30 Min - £12)">Solo Walk (30 Min - £12)</option>
+                            <option value="Solo Walk (45 Min - £15)">Solo Walk (45 Min - £15)</option>
+                            <option value="Puppy / Senior Visit (30 Min - £12)">Puppy / Senior Visit (30 Min - £12)</option>
+                            <option value="Cat / Small Animal Visit (30 Min - £12)">Cat / Small Animal Visit (30 Min - £12)</option>
+                        </select>
+                    </div>
+
+                    <h3 class="reg-section-title">3. Vet &amp; Health / Behaviour</h3>
+                    <div class="reg-grid-2">
+                        <div class="form-group">
+                            <label for="vet-details">Vet Practice Name &amp; Phone *</label>
+                            <input type="text" id="vet-details" required placeholder="e.g. Aireworth Vets, 01535 ...">
+                        </div>
+                        <div class="form-group">
+                            <label for="vet-limit">Emergency Vet Spend Limit *</label>
+                            <input type="text" id="vet-limit" required placeholder="e.g. No limit, or £500">
+                        </div>
+                    </div>
+                    <div class="reg-grid-2">
+                        <div class="form-group">
+                            <label for="vax-status">Vaccinations, Flea &amp; Worming Up-to-Date? *</label>
+                            <select id="vax-status" required>
+                                <option value="Yes - all up to date">Yes — all up to date</option>
+                                <option value="No - please discuss">No — please discuss at Meet &amp; Greet</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bite-history">Any History of Biting or Aggression? *</label>
+                            <select id="bite-history" required>
+                                <option value="No">No</option>
+                                <option value="Yes - explained in notes">Yes — explained in notes below</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-notes">Medical Conditions, Allergies, Reactivity or Special Notes</label>
+                        <textarea id="pet-notes" placeholder="Mention any meds, triggers (dogs/livestock/traffic), recall level, or write 'None'"></textarea>
+                    </div>
+
+                    <h3 class="reg-section-title">4. Off-Lead &amp; Photo Consent</h3>
+                    <div class="form-group">
+                        <label>Off-Lead Walking Permission *</label>
+                        <div class="radio-stack">
+                            <label class="radio-option">
+                                <input type="radio" name="off-lead" value="ON-LEAD ONLY" checked>
+                                <span><strong>ON-LEAD ONLY</strong> — Keep my dog on-lead at all times (except secure enclosed fields).</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="off-lead" value="OFF-LEAD PERMITTED">
+                                <span><strong>OFF-LEAD PERMITTED</strong> — My dog has reliable recall, I give permission for off-lead walking at the walker's discretion, and I accept the inherent risks.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Photo Consent (UK GDPR) *</label>
+                        <div class="radio-stack">
+                            <label class="radio-option">
+                                <input type="radio" name="photo-consent" value="YES - Website & social media OK" checked>
+                                <span><strong>Yes</strong> — Happy for photos of my pet to appear on the website or social media.</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="photo-consent" value="NO - Private updates only">
+                                <span><strong>No</strong> — Private photo updates to me only, please.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="security-note">
+                        🔐 <strong>Home Access &amp; Key Holding:</strong> For your security, please <strong>do not</strong> include alarm codes or key-safe codes in this email. Key handover and access details are arranged privately in person at your Meet &amp; Greet.
+                    </div>
+
+                    <h3 class="reg-section-title">5. Agreement &amp; E-Signature</h3>
+                    <div class="form-group">
+                        <label class="radio-option">
+                            <input type="checkbox" id="agree-terms" required>
+                            <span>I confirm my details are accurate, my dog is microchipped and wears a UK ID tag, I authorise emergency veterinary care if I cannot be reached, and I agree to the <a href="terms.html" target="_blank" style="color: var(--primary); font-weight: 700;">Terms of Service</a> &amp; <a href="privacy.html" target="_blank" style="color: var(--primary); font-weight: 700;">Privacy Policy</a>. *</span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="e-signature">Type Your Full Name as E-Signature *</label>
+                        <input type="text" id="e-signature" required placeholder="Type your full name to sign">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 15px;">
+                        ✉️ Open Pre-Filled Email to Send
+                    </button>
+                </form>
+
+                <div id="copy-fallback" class="copy-fallback">
+                    <strong style="color: var(--primary);">Your email app should open now!</strong>
+                    <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">
+                        If it didn't open automatically (common on PC webmail), click below to copy your completed form and paste it into an email to <strong>poochesonthemooch@gmail.com</strong>:
+                    </p>
+                    <pre id="summary-preview"></pre>
+                    <button type="button" id="copy-btn" class="btn" style="width: 100%;">📋 Copy Completed Form</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Pooches on the Mooch. All rights reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('registration-form');
+            const fallback = document.getElementById('copy-fallback');
+            const preview = document.getElementById('summary-preview');
+            const copyBtn = document.getElementById('copy-btn');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const ownerName = document.getElementById('owner-name').value.trim();
+                const ownerPhone = document.getElementById('owner-phone').value.trim();
+                const ownerAddress = document.getElementById('owner-address').value.trim();
+                const emergName = document.getElementById('emerg-name').value.trim();
+                const emergPhone = document.getElementById('emerg-phone').value.trim();
+                const petName = document.getElementById('pet-name').value.trim();
+                const petBreed = document.getElementById('pet-breed').value.trim();
+                const petAge = document.getElementById('pet-age').value.trim();
+                const petChip = document.getElementById('pet-chip').value.trim() || 'Not provided yet';
+                const service = document.getElementById('service-type').value;
+                const vet = document.getElementById('vet-details').value.trim();
+                const vetLimit = document.getElementById('vet-limit').value.trim();
+                const vax = document.getElementById('vax-status').value;
+                const bite = document.getElementById('bite-history').value;
+                const notes = document.getElementById('pet-notes').value.trim() || 'None';
+                const offLead = document.querySelector('input[name="off-lead"]:checked').value;
+                const photo = document.querySelector('input[name="photo-consent"]:checked').value;
+                const signature = document.getElementById('e-signature').value.trim();
+                const today = new Date().toLocaleDateString('en-GB');
+
+                const bodyText = [
+                    'POOCHES ON THE MOOCH - NEW CLIENT REGISTRATION',
+                    '----------------------------------------------',
+                    `Owner: ${ownerName}`,
+                    `Phone: ${ownerPhone}`,
+                    `Address: ${ownerAddress}`,
+                    `Emergency Contact: ${emergName} (${emergPhone})`,
+                    '',
+                    `Pet: ${petName} (${petBreed} | ${petAge})`,
+                    `Microchip: ${petChip}`,
+                    `Service: ${service}`,
+                    '',
+                    `Vet: ${vet}`,
+                    `Emergency Vet Limit: ${vetLimit}`,
+                    `Vax/Flea/Worming: ${vax}`,
+                    `Aggression/Bite History: ${bite}`,
+                    `Medical/Behaviour Notes: ${notes}`,
+                    '',
+                    `Off-Lead Consent: ${offLead}`,
+                    `Photo Consent: ${photo}`,
+                    '',
+                    `Agreed to Terms, Emergency Vet Release & UK GDPR Policy.`,
+                    `E-Signature: ${signature} (${today})`
+                ].join('\n');
+
+                preview.textContent = bodyText;
+                fallback.classList.add('show');
+                fallback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+                const subject = encodeURIComponent(`New Client Registration - ${petName} (${ownerName})`);
+                const body = encodeURIComponent(bodyText);
+                window.location.href = `mailto:poochesonthemooch@gmail.com?subject=${subject}&body=${body}`;
+            });
+
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(preview.textContent).then(() => {
+                    copyBtn.textContent = '✅ Copied! Paste into your email to poochesonthemooch@gmail.com';
+                }).catch(() => {
+                    alert('Please select and copy the text box above.');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
